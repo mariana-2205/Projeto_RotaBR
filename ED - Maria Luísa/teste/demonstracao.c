@@ -1,17 +1,5 @@
 #include "grafo.h"
 
-/* Preenche a matriz com as estradas do mapa usado na demonstração. */
-static void ligarCidades(Grafo *grafo, const char *a, const char *b, int km)
-{
-    int origem = buscarCidade(grafo, a);
-    int destino = buscarCidade(grafo, b);
-
-    if (origem >= 0 && destino >= 0) {
-        grafo->estradas[origem][destino] = km;
-        grafo->estradas[destino][origem] = km;
-    }
-}
-
 int main(void)
 {
     Grafo grafo;
@@ -24,11 +12,13 @@ int main(void)
     comandoCidade(&grafo, "Ituiutaba");
     comandoCidade(&grafo, "Araxa");
 
-    ligarCidades(&grafo, "Uberaba", "Araxa", 75);
-    ligarCidades(&grafo, "Araxa", "Patos_de_Minas", 80);
-    ligarCidades(&grafo, "Uberaba", "Uberlandia", 110);
-    ligarCidades(&grafo, "Uberlandia", "Patos_de_Minas", 85);
-    ligarCidades(&grafo, "Uberaba", "Patos_de_Minas", 180);
+    comandoEstrada(&grafo, "Uberaba", "Araxa", 75);
+    comandoEstrada(&grafo, "Araxa", "Patos_de_Minas", 80);
+    comandoEstrada(&grafo, "Uberaba", "Uberlandia", 110);
+    comandoEstrada(&grafo, "Uberlandia", "Patos_de_Minas", 85);
+    comandoEstrada(&grafo, "Uberaba", "Patos_de_Minas", 180);
+
+    comandoEstrada(&grafo, "Frutal", "Iturama", 130);
 
     comandoHash(&grafo, "Uberaba");
     comandoHash(&grafo, "Araxa");
@@ -38,6 +28,16 @@ int main(void)
     comandoRota(&grafo, "Uberaba", "Uberaba");
     comandoRota(&grafo, "Uberaba", "Manaus");
     comandoHash(&grafo, "Manaus");
+
+    comandoVizinhos(&grafo, "Uberaba");
+    comandoVizinhos(&grafo, "Ituiutaba");
+    comandoVizinhos(&grafo, "Manaus");
+
+    comandoAlcance(&grafo, "Uberaba");
+    comandoAlcance(&grafo, "Frutal");
+    comandoAlcance(&grafo, "Ituiutaba");
+
+    comandoRegioes(&grafo);
 
     liberarGrafo(&grafo);
     return 0;

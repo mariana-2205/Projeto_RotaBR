@@ -4,7 +4,7 @@
 #define TAM_HASH 53
 #define MAX_NOME 50
 
-typedef struct NoHash {
+typedef struct {
     char nome[MAX_NOME + 1];
     int indice;
     struct NoHash *proximo;

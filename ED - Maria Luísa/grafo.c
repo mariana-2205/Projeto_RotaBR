@@ -1,6 +1,8 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
+#include "fila.h"
 #include "grafo.h"
 
 void inicializarGrafo(Grafo *grafo)
@@ -142,4 +144,187 @@ void comandoRota(const Grafo *grafo, const char *origem, const char *destino)
     }
 
     dijkstra(grafo, inicio, fim);
+}
+
+// Ordena as cidades em ordem alfabética
+void ordenar_cidades(const Grafo *grafo, int v[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            // Compara os nomes das cidades e troca se estiverem fora de ordem
+            if (strcmp(grafo->nomes[v[j]], grafo->nomes[v[j + 1]]) > 0) {
+                int temp = v[j];
+                v[j] = v[j + 1];
+                v[j + 1] = temp;
+            }
+        }
+    }
+}
+
+// Cadastra uma estrada de mão dupla
+void comandoEstrada(Grafo *grafo, const char *a, const char *b, int distancia){
+    int u = buscarCidade(grafo, a);
+    int v = buscarCidade(grafo, b);
+
+    // Verifica se as cidades existem
+    if (u == -1) {
+        printf("ERRO: cidade %s nao encontrada\n", a);
+        return;
+    }
+    if (v == -1) {
+        printf("ERRO: cidade %s nao encontrada\n", b);
+        return;
+    }
+
+    // Adiciona a estrada no grafo (mão dupla)
+    grafo->estradas[u][v] = distancia;
+    grafo->estradas[v][u] = distancia;
+}
+
+// Lista as cidades ligadas à cidade especificada e a distância até elas
+void comandoVizinhos(const Grafo *grafo, const char *nome){
+    printf("> VIZINHOS %s\n", nome);
+    
+    int a = buscarCidade(grafo, nome);
+
+    // Verifica se a cidade existe
+    if (a == -1) {
+        printf("ERRO: cidade %s nao encontrada\n", nome);
+        return;
+    }
+
+    // Cria um vetor para armazenar os vizinhos e a quantidade de vizinhos encontrados
+    int vizinhos[MAX_CIDADES];
+    int qtd = 0;
+
+    // Percorre todas as cidades e verifica se há estrada entre a cidade a e a cidade b
+    for (int b = 0; b < grafo->qtdCidades; b++) {
+        if (grafo->estradas[a][b] > 0) { // Se houver estrada, adiciona a cidade b à lista de vizinhos
+            vizinhos[qtd] = b;
+            qtd++;
+        }
+    }
+
+    ordenar_cidades(grafo, vizinhos, qtd); // Ordena os vizinhos em ordem alfabética
+
+    // Imprime os vizinhos e a distância até eles
+    for (int i = 0; i < qtd; i++) {
+        printf("%s %d\n", grafo->nomes[vizinhos[i]], grafo->estradas[a][vizinhos[i]]);
+    }
+}
+
+// Todas as cidades que dá para alcancar saindo de a
+void comandoAlcance(const Grafo *grafo, const char *nome){
+    printf("> ALCANCE %s\n", nome);
+    
+    // Verifica se a cidade existe
+    int origem = buscarCidade(grafo, nome);
+    if (origem == -1) {
+        printf("ERRO: cidade %s nao encontrada\n", nome);
+        return;
+    }
+
+    int visitadas[MAX_CIDADES] = {0}; // Marca as cidades visitadas
+    int lista[MAX_CIDADES]; // Lista das cidades alcançadas
+    int qtd = 0; // Quantidade de cidades alcançadas
+    Fila f;
+
+    // Inicializa a fila e marca a cidade de origem como visitada
+    fila_inicializar(&f);
+    visitadas[origem] = 1;
+    enfileirar(&f, origem);
+
+    // Percorre todas as cidades alcançadas usando busca em largura (BFS)
+    while (!fila_vazia(&f)) {
+        int atual = desenfileirar(&f);
+
+        // Adiciona a cidade atual à lista de cidades alcançadas
+        for (int i = 0; i < grafo->qtdCidades; i++) {
+            if (grafo->estradas[atual][i] > 0 && !visitadas[i]) { // Se houver estrada e a cidade ainda não foi visitada
+                visitadas[i] = 1; // Marca a cidade como visitada
+                enfileirar(&f, i); // Adiciona a cidade à fila para visitar seus vizinhos
+                lista[qtd] = i; // Adiciona a cidade à lista de cidades alcançadas
+                qtd++; // Incrementa a quantidade de cidades alcançadas
+            }
+        }
+    }
+
+    ordenar_cidades(grafo, lista, qtd); // Ordena a lista de cidades alcançadas em ordem alfabética
+
+    // Imprime a lista de cidades alcançadas
+    for (int i = 0; i < qtd; i++) {
+        printf("%s\n", grafo->nomes[lista[i]]);
+    }
+   
+}
+
+// Função para realizar a busca em profundidade (DFS) e marcar as cidades visitadas
+void dfs(const Grafo *grafo, int u, int visitado[], int regiao[], int *qtd) {
+    // Marca a cidade atual como visitada e adiciona à região
+    visitado[u] = 1;
+    regiao[*qtd] = u;
+    (*qtd)++;
+
+    // Percorre todas as cidades vizinhas da cidade atual
+    for (int i = 0; i < grafo->qtdCidades; i++) {
+        if (grafo->estradas[u][i] > 0 && !visitado[i]) { // Se houver estrada e a cidade vizinha ainda não foi visitada
+            dfs(grafo, i, visitado, regiao, qtd); // Recursão para visitar a cidade vizinha
+        }
+    }
+}
+
+// Quantidade de regiões isoladas e as cidades de cada uma
+void comandoRegioes(const Grafo *grafo) {
+    printf("> REGIOES\n");
+
+    int visitado[MAX_CIDADES] = {0}; // Marca as cidades visitadas
+    int regioes[MAX_CIDADES][MAX_CIDADES]; // Armazena as cidades de cada região
+    int tam_regiao[MAX_CIDADES]; // Armazena o tamanho de cada região
+    int qtd_regioes = 0; // Quantidade de regiões encontradas
+
+    // Percorre todas as cidades do grafo e realiza a busca em profundidade (DFS) para encontrar regiões isoladas
+    for (int i = 0; i < grafo->qtdCidades; i++) {
+        if (!visitado[i]) { // Se a cidade ainda não foi visitada, inicia uma nova região
+            tam_regiao[qtd_regioes] = 0;
+
+            // Realiza a busca em profundidade (DFS) para marcar todas as cidades da região
+            dfs(grafo, i, visitado, regioes[qtd_regioes], &tam_regiao[qtd_regioes]);
+            
+            ordenar_cidades(grafo, regioes[qtd_regioes], tam_regiao[qtd_regioes]); // Ordena as cidades da região em ordem alfabética
+            
+            qtd_regioes++; // Incrementa a quantidade de regiões encontradas
+        }
+    }
+
+    // Ordena as regiões em ordem alfabética com base no nome da primeira cidade de cada região
+    for(int i = 0; i < qtd_regioes; i++) {
+        for (int j = 0; j < qtd_regioes - 1 - i; j++) { // Bubble sort para ordenar as regiões
+            int primeiraA = regioes[j][0];
+            int primeiraB = regioes[j + 1][0];
+
+            // Compara os nomes das primeiras cidades das regiões e troca se estiverem fora de ordem
+            if (strcmp(grafo->nomes[primeiraA], grafo->nomes[primeiraB]) > 0) {
+                int aux_tam = tam_regiao[j];
+                tam_regiao[j] = tam_regiao[j + 1];
+                tam_regiao[j + 1] = aux_tam;
+
+                // Troca as cidades das regiões
+                int aux_Vet[MAX_CIDADES];
+                memcpy(aux_Vet, regioes[j], sizeof(aux_Vet));
+                memcpy(regioes[j], regioes[j + 1], sizeof(aux_Vet));
+                memcpy(regioes[j + 1], aux_Vet, sizeof(aux_Vet)); 
+            }
+        }
+    }
+
+    // Imprime a quantidade de regiões e as cidades de cada região
+    printf("%d regioes\n", qtd_regioes);
+
+    for (int i = 0; i < qtd_regioes; i++) {
+        printf("Regiao %d:\n", i + 1);
+
+        for (int j = 0; j < tam_regiao[i]; j++) {
+            printf("%s\n", grafo->nomes[regioes[i][j]]);
+        }
+        printf("\n");
+    }
 }

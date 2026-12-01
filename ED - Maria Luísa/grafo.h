@@ -20,8 +20,19 @@ void liberarGrafo(Grafo *grafo);
 /* Procura o nome na hash e devolve o índice ou -1. */
 int buscarCidade(const Grafo *grafo, const char *nome);
 
+// Funções de comando
 void comandoCidade(Grafo *grafo, const char *nome);
+
 void comandoHash(const Grafo *grafo, const char *nome);
+
 void comandoRota(const Grafo *grafo, const char *origem, const char *destino);
+
+void comandoEstrada(Grafo *grafo, const char *a, const char *b, int distancia);
+
+void comandoVizinhos(const Grafo *grafo, const char *nome);
+
+void comandoAlcance(const Grafo *grafo, const char *nome);
+
+void comandoRegioes(const Grafo *grafo);
 
 #endif
