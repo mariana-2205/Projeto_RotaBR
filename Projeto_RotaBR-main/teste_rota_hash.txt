@@ -1,0 +1,20 @@
+CIDADE Uberaba
+CIDADE Araxa
+CIDADE Uberlandia
+CIDADE Patos_de_Minas
+CIDADE Ituiutaba
+CIDADE Araxa
+ESTRADA Uberaba Araxa 75
+ESTRADA Araxa Patos_de_Minas 80
+ESTRADA Uberaba Uberlandia 110
+ESTRADA Uberlandia Patos_de_Minas 85
+ESTRADA Uberaba Patos_de_Minas 180
+HASH Uberaba
+HASH Araxa
+ROTA Uberaba Patos_de_Minas
+ROTA Araxa Uberaba
+ROTA Uberaba Ituiutaba
+ROTA Uberaba Uberaba
+ROTA Uberaba Manaus
+HASH Manaus
+FIM
