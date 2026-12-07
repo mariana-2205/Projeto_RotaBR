@@ -1,4 +1,5 @@
-Dentro da pasta "ED - Maria Luísa":
+Arquivo texto com o comando usado para compilar
+Dentro da pasta "ED_principais":
 
 gcc -Wall main.c grafo.c fila.c hash.c -o teste_entrada[numero]
 
