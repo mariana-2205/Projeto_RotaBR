@@ -1,0 +1,28 @@
+CIDADE Imperatriz
+CIDADE Acailandia
+CIDADE Sitio_Novo
+CIDADE Gov_Edson_Lobao
+CIDADE Nova_Iorque
+CIDADE Balsas
+CIDADE Buriticupu
+CIDADE Tuntum
+ESTRADA Imperatriz Acailandia 69
+ESTRADA Imperatriz Joao_Lisboa 13
+ESTRADA Imperatriz Gov_Edson_Lobao 29
+ESTRADA Gov_Edson_Lobao Sitio_Novo 82
+ESTRADA Balsas Nova_Iorque 281
+ESTRADA Sitio_Novo Nova_Iorque 525
+ESTRADA Sitio_Novo Tuntum 284
+ESTRADA Acailandia Buriticupu 152
+ESTRADA Tuntum Nova_Iorque 233
+HASH Imperatriz
+HASH Acailandia
+HASH Tuntum
+VIZINHOS Imperatriz
+VIZINHOS Sitio_Novo
+ROTA Imperatriz Nova_Iorque
+ROTA Tuntum Buriticupu
+ALCANCE Imperatriz
+ALCANCE Tuntum
+REGIOES
+FIM

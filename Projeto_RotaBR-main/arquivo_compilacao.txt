@@ -1,0 +1,7 @@
+Dentro da pasta "ED - Maria Luísa":
+
+gcc -Wall main.c grafo.c fila.c hash.c -o teste_entrada[numero]
+
+./teste_entrada1 < ../entrada1.txt
+./teste_entrada2 < ../teste_rota_hash.txt
+./teste_entrada3 < ../entrada3.txt

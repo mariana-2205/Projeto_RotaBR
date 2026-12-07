@@ -252,9 +252,9 @@ void comandoAlcance(const Grafo *grafo, const char *nome){
 
     // Imprime a lista de cidades alcançadas
     for (int i = 0; i < qtd; i++) {
-        printf("%s\n", grafo->nomes[lista[i]]);
+        printf("%s ", grafo->nomes[lista[i]]);
     }
-   
+    printf("\n");
 }
 
 // Função para realizar a busca em profundidade (DFS) e marcar as cidades visitadas
@@ -320,10 +320,10 @@ void comandoRegioes(const Grafo *grafo) {
     printf("%d regioes\n", qtd_regioes);
 
     for (int i = 0; i < qtd_regioes; i++) {
-        printf("Regiao %d:\n", i + 1);
+        printf("Regiao %d:", i + 1);
 
         for (int j = 0; j < tam_regiao[i]; j++) {
-            printf("%s\n", grafo->nomes[regioes[i][j]]);
+            printf(" %s", grafo->nomes[regioes[i][j]]);
         }
         printf("\n");
     }
